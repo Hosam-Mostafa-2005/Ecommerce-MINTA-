@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINTA — Your Order is Confirmed!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-deep-teal': '#155E63',
+        'secondary-muted-teal': '#5F9994',
+        'soft-sage-green': '#D5DFD0',
+        'surface-white': '#FFFFFF',
+        'deep-charcoal': '#252C2B',
+        'soft-gold': '#D5B98C',
+        'primary': '#155E63',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004F54',
+        'primary-active': '#00363A',
+        'primary-container': '#E3EFEF',
+        'on-primary-container': '#00363A',
+        'secondary': '#5F9994',
+        'on-secondary': '#00201E',
+        'secondary-container': '#E6F1F0',
+        'on-secondary-container': '#0C4F4B',
+        'accent': '#D5B98C',
+        'on-accent': '#271900',
+        'accent-container': '#F7EFE1',
+        'on-accent-container': '#3F2D0C',
+        'background': '#D5DFD0',
+        'on-background': '#252C2B',
+        'surface': '#FFFFFF',
+        'on-surface': '#252C2B',
+        'surface-variant': '#EBE7DD',
+        'on-surface-variant': '#4A5452',
+        'surface-muted': '#F9F7F2',
+        'outline': '#8B9291',
+        'outline-variant': '#DED9CD',
+        'success': '#1E7A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F5EC',
+        'on-success-container': '#003824',
+        'warning': '#865300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000C',
+        'info': '#1D6587',
+        'on-info': '#FFFFFF',
+        'info-container': '#E4F3FF',
+        'on-info-container': '#00344A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'arabic-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Minimal Header (Uncluttered post-purchase focus) -->
+  <header class="bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-lg lg:px-xl h-20 flex items-center justify-between gap-lg">
+      <a href="#top" class="flex items-center gap-sm shrink-0">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <i class="ph-fill ph-leaf text-xl" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">MINTA</span>
+      </a>
+
+      <a href="#top" class="inline-flex items-center gap-xs text-label-md text-on-surface-variant hover:text-primary transition-colors">
+        <i class="ph ph-question text-lg" aria-hidden="true"></i>
+        <span>Need help?</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 flex flex-col gap-2xl py-2xl px-lg lg:px-xl">
+
+    <!-- 2. Centered Success Header -->
+    <section class="max-w-2xl w-full mx-auto text-center flex flex-col items-center gap-md pt-md">
+      <div class="w-16 h-16 rounded-full bg-success-container border border-success/25 text-success flex items-center justify-center">
+        <i class="ph-bold ph-check text-3xl" aria-hidden="true"></i>
+      </div>
+      <h1 data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile lg:text-headline-xl text-on-surface text-balance">
+        Your Order is Confirmed!
+      </h1>
+      <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty max-w-lg">
+        Thank you for shopping with MINTA. We&#39;ve received your order and are getting it ready.
+      </p>
+    </section>
+
+    <!-- 3. Next Steps: Visual Order Progress Indicator -->
+    <section aria-label="Order progress" class="max-w-[1080px] w-full mx-auto bg-surface rounded-lg border border-outline-variant p-xl">
+      <div class="grid grid-cols-4 gap-md relative">
+        <!-- Step 1: Completed / Current -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <i class="ph-bold ph-check text-lg" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-primary">Order Confirmed</span>
+            <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Dec 13, 2026</span>
+          </div>
+        </div>
+
+        <!-- Step 2: Pending -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <div class="w-10 h-10 rounded-full bg-surface-variant border border-outline-variant text-on-surface-variant flex items-center justify-center">
+            <i class="ph ph-package text-lg" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Processing</span>
+            <span data-design-text-token="caption" class="text-caption text-on-surface-variant">1–2 days</span>
+          </div>
+        </div>
+
+        <!-- Step 3: Pending -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <div class="w-10 h-10 rounded-full bg-surface-variant border border-outline-variant text-on-surface-variant flex items-center justify-center">
+            <i class="ph ph-truck text-lg" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Shipped</span>
+            <span data-design-text-token="caption" class="text-caption text-on-surface-variant">In transit</span>
+          </div>
+        </div>
+
+        <!-- Step 4: Pending -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <div class="w-10 h-10 rounded-full bg-surface-variant border border-outline-variant text-on-surface-variant flex items-center justify-center">
+            <i class="ph ph-house-line text-lg" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Delivered</span>
+            <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Dec 16–18</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Balanced Two-Column Layout: Order Details & Shipping (Left) + Order Summary (Right) -->
+    <section class="max-w-[1080px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-2xl items-start">
+
+      <!-- Left Column: Order Information + Shipping Information -->
+      <div class="md:col-span-6 flex flex-col gap-xl">
+
+        <!-- Order Information Card -->
+        <article class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-sm border-b border-outline-variant pb-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Order Information</h2>
+            <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-success-container text-on-success-container text-label-sm inline-flex items-center gap-xs">
+              <i class="ph-fill ph-check-circle text-sm" aria-hidden="true"></i>
+              <span>Confirmed</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Order Number</span>
+              <div class="flex items-center gap-sm">
+                <span id="order-number-text" data-design-text-token="label-lg" class="text-label-lg text-on-surface tabular-nums">#MNT-2026-10482</span>
+                <button type="button" id="copy-order-btn" aria-label="Copy order number" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-muted hover:border-primary text-label-sm text-on-surface inline-flex items-center gap-xs transition-colors">
+                  <i class="ph ph-copy text-sm text-primary" aria-hidden="true"></i>
+                  <span id="copy-order-label">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Order Date</span>
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface tabular-nums">December 13, 2026</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Estimated Delivery</span>
+              <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">Dec 16 – Dec 18, 2026</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Payment Method</span>
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface inline-flex items-center gap-xs">
+                <i class="ph ph-credit-card text-base text-primary" aria-hidden="true"></i>
+                <span>Visa ending in 8814</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Shipping Information Card -->
+        <article class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-md">
+          <div class="flex items-center gap-sm border-b border-outline-variant pb-md">
+            <i class="ph ph-map-pin text-xl text-primary" aria-hidden="true"></i>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Shipping Information</h2>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Nadia Al-Mansoor</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">+1 (555) 234-8910</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant pt-xs">
+              418 Cedar Grove Avenue, Suite 3B<br>
+              Portland, Oregon 97205
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <aside class="md:col-span-6 bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Order Summary</h2>
+          <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">3 items</span>
+        </div>
+
+        <!-- Purchased Products -->
+        <div class="flex flex-col gap-md divide-y divide-outline-variant">
+          <div class="flex items-center gap-md pt-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtKMs6o6nmWqETJ2ZTwjeNs0RjiSX2kMUOZVK1E3vVT4I8Pxbv0DNUAVxD_hMbaelrzpVG4eUaBeyZLVZaLcCDDUjt2NJa-1Ye8wOWUZW989QJACleLBLo3hqWNtI7eQhr3Fy5rdW8lte_Lg7dmN2cJV-rYkUBcuqx9GhJMCtltjWEIrQwiJqw9uhILldlwLalp5IQpCiEc4EFNCwtpOX7W3AKLX6Ex2ZCCy69E_YfrVorczWhDiXg0fApKlz7HCTV" alt="Matte Ceramic Kettle" class="w-16 h-16 rounded-md object-cover bg-surface-muted border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="text-label-lg text-on-surface truncate">Matte Ceramic Kettle</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">Qty: 1 · $84.00 each</span>
+            </div>
+            <span data-design-text-token="label-lg" class="text-label-lg text-on-surface tabular-nums shrink-0">$84.00</span>
+          </div>
+
+          <div class="flex items-center gap-md pt-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkT8IgTmz08_qhD6O0kU6ZDey27nIMxh0Inq4e-DmlboN8GZJwUJUw1XZDBCBKhYSxGbY9N5Js_gFpZnMegI2jXolM1qUmO7t9o1GOg_u0cOkeMj-MudOfK_noq1cp-NA0ihbedeERZjdPQfNy8Vcu0qvcjykb_RBs9dLAyAIgVndwiF9EDzQts0xGCOl7mjxvjTOSF9QzYoXTY6YgFqIXxc1EKt1QD_EDi7qDo2avYrnjBJulGpJF2brBI1mN" alt="Organic Canvas Market Tote" class="w-16 h-16 rounded-md object-cover bg-surface-muted border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="text-label-lg text-on-surface truncate">Organic Canvas Market Tote</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">Qty: 1 · $48.00 each</span>
+            </div>
+            <span data-design-text-token="label-lg" class="text-label-lg text-on-surface tabular-nums shrink-0">$48.00</span>
+          </div>
+
+          <div class="flex items-center gap-md pt-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwWwVhqroEwocvL1AMTdeVK_ub47XhgLC2z-bUak0HldoD9Lpp7aLCiv0Xhxixh_-hr1TkT8l4MsJn7Xqj8iRB_aNusUP1mKBmnivFryYm_lPUgunYOC3nDIr1ImHZGJeXKBRRVsMfWbaLaHqfeVn3Oqm0CH4HQlcVnH9qMQwO1J1I1dL1Rcoad8Zg9FwxyAn5h4o9EKbQk2ZwQQixfoWTrNGfeMv3m0CMPFKXqbi8nvtDrNThXjq-TFXb_-Wi7EGb" alt="Botanical Facial Serum" class="w-16 h-16 rounded-md object-cover bg-surface-muted border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="text-label-lg text-on-surface truncate">Botanical Facial Serum</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">Qty: 1 · $42.00 each</span>
+            </div>
+            <span data-design-text-token="label-lg" class="text-label-lg text-on-surface tabular-nums shrink-0">$42.00</span>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Subtotal</span>
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface tabular-nums">$174.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Shipping Cost</span>
+            <span data-design-text-token="label-md" class="text-label-md text-success tabular-nums">Free</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Seasonal Discount</span>
+            <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">-$31.00</span>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-outline-variant flex items-baseline justify-between">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Final Total</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">$174.00</span>
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- 5. Action Buttons -->
+    <section class="max-w-[1080px] w-full mx-auto flex flex-wrap items-center justify-center gap-md pb-xl">
+      <button type="button" data-component-id="button-primary" class="h-12 px-2xl rounded bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active inline-flex items-center justify-center gap-sm text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span>Continue Shopping</span>
+        <i class="ph ph-arrow-right text-lg" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" data-component-id="button-outline" class="h-12 px-2xl rounded border border-outline bg-surface text-on-surface hover:border-primary hover:text-primary inline-flex items-center justify-center gap-sm text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span>Back to Home</span>
+      </button>
+
+      <button type="button" id="print-receipt-btn" class="h-12 px-xl rounded border border-outline-variant bg-surface-muted text-on-surface hover:border-primary inline-flex items-center justify-center gap-sm text-label-md transition-colors">
+        <i class="ph ph-printer text-lg text-primary" aria-hidden="true"></i>
+        <span>Print Order Details</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-order-btn');
+      const copyLabel = document.getElementById('copy-order-label');
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('#MNT-2026-10482').catch(() => {});
+        }
+        copyLabel.textContent = 'Copied';
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy';
+        }, 2000);
+      });
+    })();
+  </script>
+
+
+
+</body></html>

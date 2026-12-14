@@ -1,0 +1,1416 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINTA — Design System &amp; Reusable Component Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-deep-teal': '#155E63',
+        'secondary-muted-teal': '#5F9994',
+        'soft-sage-green': '#D5DFD0',
+        'surface-white': '#FFFFFF',
+        'deep-charcoal': '#252C2B',
+        'soft-gold': '#D5B98C',
+        'primary': '#155E63',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004F54',
+        'primary-active': '#00363A',
+        'primary-container': '#E3EFEF',
+        'on-primary-container': '#00363A',
+        'secondary': '#5F9994',
+        'on-secondary': '#00201E',
+        'secondary-container': '#E6F1F0',
+        'on-secondary-container': '#0C4F4B',
+        'accent': '#D5B98C',
+        'on-accent': '#271900',
+        'accent-container': '#F7EFE1',
+        'on-accent-container': '#3F2D0C',
+        'background': '#D5DFD0',
+        'on-background': '#252C2B',
+        'surface': '#FFFFFF',
+        'on-surface': '#252C2B',
+        'surface-variant': '#EBE7DD',
+        'on-surface-variant': '#4A5452',
+        'surface-muted': '#F9F7F2',
+        'outline': '#8B9291',
+        'outline-variant': '#DED9CD',
+        'success': '#1E7A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F5EC',
+        'on-success-container': '#003824',
+        'warning': '#865300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000C',
+        'info': '#1D6587',
+        'on-info': '#FFFFFF',
+        'info-container': '#E4F3FF',
+        'on-info-container': '#00344A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'arabic-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .font-arabic { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Documentation Sidebar -->
+    <aside class="lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:min-h-[1024px] bg-surface border-b lg:border-b-0 lg:border-r border-outline-variant p-xl flex flex-col justify-between gap-xl z-20" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+              <i class="ph-fill ph-leaf text-xl" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight block">MINTA</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant block">Design System v1.0</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container text-label-sm">UI Kit</span>
+        </div>
+
+        <!-- Section Nav -->
+        <nav aria-label="Design system sections" class="flex lg:flex-col gap-xs overflow-x-auto pb-xs lg:pb-0">
+          <a href="#brand-overview" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm bg-primary-container text-on-primary-container text-label-md font-label">
+            <i class="ph-fill ph-compass text-base" aria-hidden="true"></i>
+            <span>Brand Overview</span>
+          </a>
+          <a href="#color-palette" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-palette text-base" aria-hidden="true"></i>
+            <span>Color Palette</span>
+          </a>
+          <a href="#typography" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-text-aa text-base" aria-hidden="true"></i>
+            <span>Typography</span>
+          </a>
+          <a href="#spacing-shape" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-ruler text-base" aria-hidden="true"></i>
+            <span>Spacing &amp; Shape</span>
+          </a>
+          <a href="#buttons" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-cursor-click text-base" aria-hidden="true"></i>
+            <span>Buttons</span>
+          </a>
+          <a href="#forms" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-textbox text-base" aria-hidden="true"></i>
+            <span>Form Components</span>
+          </a>
+          <a href="#selection" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-sliders-horizontal text-base" aria-hidden="true"></i>
+            <span>Selection &amp; Filters</span>
+          </a>
+          <a href="#feedback" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-bell-ringing text-base" aria-hidden="true"></i>
+            <span>Feedback</span>
+          </a>
+          <a href="#display" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-cards text-base" aria-hidden="true"></i>
+            <span>Display &amp; Cards</span>
+          </a>
+          <a href="#navigation" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-signpost text-base" aria-hidden="true"></i>
+            <span>Navigation</span>
+          </a>
+          <a href="#overlays" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-browsers text-base" aria-hidden="true"></i>
+            <span>Overlays</span>
+          </a>
+          <a href="#layout" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-layout text-base" aria-hidden="true"></i>
+            <span>Layout Containers</span>
+          </a>
+          <a href="#responsive" class="shrink-0 flex items-center gap-sm px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface-muted hover:text-on-surface text-label-md font-label transition-colors">
+            <i class="ph ph-device-mobile text-base" aria-hidden="true"></i>
+            <span>Responsive Mobile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-xs pt-lg border-t border-outline-variant">
+        <span data-design-text-token="label-sm" class="text-label-sm text-on-surface">Modern Organic</span>
+        <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Phosphor Icons · Manrope · IBM Plex Sans Arabic</span>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Canvas -->
+    <main class="flex-1 p-lg md:p-2xl lg:p-3xl flex flex-col gap-4xl min-w-0">
+
+      <!-- 1. Brand Overview -->
+      <section id="brand-overview" class="flex flex-col gap-xl scroll-mt-2xl">
+        <div class="bg-surface rounded-xl border border-outline-variant p-xl md:p-2xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="px-md py-xs rounded-full bg-primary-container text-on-primary-container text-label-md">01 · Brand Foundation</span>
+            <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Source of truth for Homepage, PLP, PDP, Cart, Checkout &amp; Confirmation</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            MINTA Design System &amp; Component Library
+          </h1>
+          <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            A modern, welcoming, and trustworthy visual language for MINTA&#39;s multi-category marketplace—uniting fashion, electronics, beauty, lifestyle, accessories, and everyday essentials under a calm Modern Organic aesthetic.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg pt-md">
+            <div class="p-lg rounded-md bg-surface-muted border border-outline-variant flex flex-col gap-xs">
+              <div class="flex items-center gap-sm text-primary">
+                <i class="ph ph-plant text-xl" aria-hidden="true"></i>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Modern Organic</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Soft sage green grounds, crisp white surfaces, generous whitespace, and soft rounded corners.</p>
+            </div>
+            <div class="p-lg rounded-md bg-surface-muted border border-outline-variant flex flex-col gap-xs">
+              <div class="flex items-center gap-sm text-primary">
+                <i class="ph ph-shield-check text-xl" aria-hidden="true"></i>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Accessible &amp; Clear</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">WCAG AA contrast pairs, explicit focus rings, and icon-reinforced semantic states.</p>
+            </div>
+            <div class="p-lg rounded-md bg-surface-muted border border-outline-variant flex flex-col gap-xs">
+              <div class="flex items-center gap-sm text-primary">
+                <i class="ph ph-cube text-xl" aria-hidden="true"></i>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Implementation Ready</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Consistent token-driven components built on a 4px/8px rhythm for React &amp; Tailwind.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Color Palette -->
+      <section id="color-palette" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">02 · Color System</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Approved Brand &amp; Semantic Palette</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Core brand tokens paired with neutral surface tiers and accessible semantic status colors.</p>
+        </header>
+
+        <!-- Core 6 Tokens -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <div class="bg-surface rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-24 bg-primary flex items-end p-md">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-xs bg-surface/90 text-on-surface text-label-sm tabular-nums">#155E63</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Primary Deep Teal</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Primary buttons, active navigation, selected states.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-24 bg-secondary flex items-end p-md">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-xs bg-surface/90 text-on-surface text-label-sm tabular-nums">#5F9994</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Secondary Muted Teal</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Secondary actions, supporting UI, subtle highlights.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-24 bg-background border-b border-outline-variant flex items-end p-md">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-xs bg-surface text-on-surface text-label-sm tabular-nums">#D5DFD0</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Background Soft Sage Green</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Main page background and spacious content areas.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-24 bg-surface border-b border-outline-variant flex items-end p-md">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-xs bg-surface-muted text-on-surface text-label-sm tabular-nums">#FFFFFF</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Surface White</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Product cards, forms, modals, input backgrounds.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-24 bg-on-surface flex items-end p-md">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-xs bg-surface/90 text-on-surface text-label-sm tabular-nums">#252C2B</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Text Deep Charcoal</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Headings, body copy, high-emphasis content.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-24 bg-accent flex items-end p-md">
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-xs bg-surface/90 text-on-surface text-label-sm tabular-nums">#D5B98C</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Accent Soft Gold</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Subtle highlights, star ratings, curated accents.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semantic & Neutral Variations -->
+        <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-lg">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Semantic &amp; Neutral Roles</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+            <div class="p-md rounded-md bg-success-container text-on-success-container flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md">Success</span>
+              <span data-design-text-token="caption" class="text-caption tabular-nums">#1E7A55 · #E4F5EC</span>
+            </div>
+            <div class="p-md rounded-md bg-warning-container text-on-warning-container flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md">Warning</span>
+              <span data-design-text-token="caption" class="text-caption tabular-nums">#865300 · #FFEEDE</span>
+            </div>
+            <div class="p-md rounded-md bg-error-container text-on-error-container flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md">Error</span>
+              <span data-design-text-token="caption" class="text-caption tabular-nums">#B83B3B · #FFEDEB</span>
+            </div>
+            <div class="p-md rounded-md bg-info-container text-on-info-container flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md">Information</span>
+              <span data-design-text-token="caption" class="text-caption tabular-nums">#1D6587 · #E4F3FF</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+            <div class="p-md rounded-md bg-surface-muted border border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Surface Muted</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">#F9F7F2</span>
+            </div>
+            <div class="p-md rounded-md bg-surface-variant border border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Surface Variant</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">#EBE7DD</span>
+            </div>
+            <div class="p-md rounded-md bg-surface border-2 border-outline-variant flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Outline Variant</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">#DED9CD</span>
+            </div>
+            <div class="p-md rounded-md bg-surface border-2 border-outline flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Muted Charcoal</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">#4A5452</span>
+            </div>
+          </div>
+
+          <!-- Accessibility & Contrast Verification -->
+          <div class="pt-md border-t border-outline-variant flex flex-col gap-md">
+            <h4 data-design-text-token="label-lg" class="text-label-lg text-on-surface">Accessibility &amp; Contrast Pairings (WCAG AA)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+              <div class="p-md rounded-md bg-secondary text-on-secondary flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md">Muted Teal + Deep Teal</span>
+                <span data-design-text-token="caption" class="text-caption tabular-nums">7.3:1 · Avoid white text on #5F9994</span>
+              </div>
+              <div class="p-md rounded-md bg-accent-container text-on-accent-container border border-accent/40 flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md">Soft Gold Container</span>
+                <span data-design-text-token="caption" class="text-caption tabular-nums">9.1:1 · Use #3F2D0C on #F7EFE1</span>
+              </div>
+              <div class="p-md rounded-md bg-surface border border-outline-variant flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Secondary Text</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">7.6:1 on White · 5.6:1 on Sage</span>
+              </div>
+              <div class="p-md rounded-md bg-surface-variant border border-outline-variant text-on-surface-variant flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="text-label-md">Disabled State</span>
+                <span data-design-text-token="caption" class="text-caption tabular-nums">6.4:1 · No opacity reduction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Typography -->
+      <section id="typography" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">03 · Typography System</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Manrope (English) &amp; IBM Plex Sans Arabic</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Balanced geometric clarity for product discovery, pricing, and bilingual Arabic support.</p>
+        </header>
+
+        <div class="bg-surface rounded-lg border border-outline-variant divide-y divide-outline-variant">
+          <div class="p-xl flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Display / Hero · 48/56</span>
+            <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface flex-1">Everyday essentials, thoughtfully curated</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">H1 · 36/44 · Bold</span>
+            <p data-design-text-token="headline-xl" class="font-headline text-headline-xl text-on-surface flex-1">Autumn Home &amp; Living Collection</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">H2 · 28/36 · Semibold</span>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface flex-1">Explore by Category</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">H3 · 22/28 · Semibold</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex-1">Customer Reviews &amp; Ratings</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">H4 · 18/24 · Semibold</span>
+            <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface flex-1">Organic Linen Overshirt</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Body Large · 18/28</span>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface flex-1">Designed for daily comfort with breathable natural fibers and timeless tailoring.</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Body Regular · 16/24</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex-1">Orders ship within 24 hours in recyclable, plastic-free packaging.</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Body Small · 14/20</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex-1">Free returns within 30 days on all unworn items with original tags.</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Caption · 12/16</span>
+            <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant flex-1">SKU: MN-4092 · In stock at Dubai Fulfillment Hub</p>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Labels &amp; Button Text</span>
+            <div class="flex flex-wrap items-center gap-lg flex-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Button Text (15/20 · 600)</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Form Label (13/18 · 600)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Badge Label (12/16 · 600)</span>
+            </div>
+          </div>
+          <div class="p-xl flex flex-col md:flex-row md:items-baseline justify-between gap-md bg-surface-muted rounded-b-lg">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant w-44 shrink-0">Arabic · IBM Plex Sans</span>
+            <p dir="rtl" data-design-text-token="arabic-body" class="font-arabic text-arabic-body text-on-surface flex-1">
+              اكتشف تشكيلة مينتا المختارة من الأزياء والإلكترونيات والجمال ومستلزمات المنزل بتصميم عصري ومريح.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Spacing & Shape Tokens -->
+      <section id="spacing-shape" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">04 · Spacing, Layout &amp; Shape</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">4px / 8px Rhythm, Radii &amp; Elevation</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Consistent spatial tokens, soft organic corner radii, and crisp 1px borders.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <!-- Spacing Scale -->
+          <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Spacing Scale</h3>
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">xs · 4px</span><div class="h-3 w-xs bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">sm · 8px</span><div class="h-3 w-sm bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">md · 12px</span><div class="h-3 w-md bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">lg · 16px</span><div class="h-3 w-lg bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">xl · 24px</span><div class="h-3 w-xl bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">2xl · 32px</span><div class="h-3 w-2xl bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">3xl · 48px</span><div class="h-3 w-3xl bg-primary rounded-xs"></div></div>
+              <div class="flex items-center gap-md"><span class="text-label-sm text-on-surface-variant w-16 tabular-nums">4xl · 64px</span><div class="h-3 w-4xl bg-primary rounded-xs"></div></div>
+            </div>
+          </div>
+
+          <!-- Border Radius & Elevation -->
+          <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-lg">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Border Radius &amp; Borders</h3>
+            <div class="grid grid-cols-3 gap-md">
+              <div class="p-md bg-surface-muted border border-outline-variant rounded-xs text-center">
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface block">xs · 4px</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Badges</span>
+              </div>
+              <div class="p-md bg-surface-muted border border-outline-variant rounded-sm text-center">
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface block">sm · 8px</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Inputs</span>
+              </div>
+              <div class="p-md bg-surface-muted border border-outline-variant rounded text-center">
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface block">base · 10px</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Buttons</span>
+              </div>
+              <div class="p-md bg-surface-muted border border-outline-variant rounded-lg text-center">
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface block">lg · 16px</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Cards</span>
+              </div>
+              <div class="p-md bg-surface-muted border border-outline-variant rounded-xl text-center">
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface block">xl · 20px</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Modals</span>
+              </div>
+              <div class="p-md bg-surface-muted border border-outline-variant rounded-full text-center">
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface block">full</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Chips</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">
+              Container max-width: <strong class="text-on-surface">1280px</strong> · Horizontal padding: <strong class="text-on-surface">24px</strong> desktop / <strong class="text-on-surface">16px</strong> mobile · Borders: <strong class="text-on-surface">1px solid #DED9CD</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Buttons -->
+      <section id="buttons" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">05 · Buttons</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Variants, Sizes &amp; Interaction States</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Clear visual hierarchy across primary, secondary, outline, ghost, destructive, and icon-only triggers.</p>
+        </header>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-2xl">
+          <!-- Variants -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Core Variants</h3>
+            <div class="flex flex-wrap items-center gap-md">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-10 px-lg rounded bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Primary Button</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm h-10 px-lg rounded bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Secondary Button</span>
+              </button>
+              <button data-component-id="button-outline" data-component-type="button" data-component-variant="outline" type="button" class="inline-flex items-center justify-center gap-sm h-10 px-lg rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Outline Button</span>
+              </button>
+              <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-10 px-md rounded text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Ghost Button</span>
+              </button>
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-sm h-10 px-lg rounded bg-error text-on-error hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 transition-opacity duration-state-change">
+                <i class="ph ph-trash text-lg" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="text-label-lg">Destructive</span>
+              </button>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <i class="ph ph-heart text-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sizes & With Icons -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Sizes &amp; Icon Pairing</h3>
+            <div class="flex flex-wrap items-end gap-lg">
+              <div class="flex flex-col gap-xs">
+                <span class="text-caption text-on-surface-variant">Small (32px)</span>
+                <button type="button" class="inline-flex items-center gap-xs h-8 px-md rounded bg-primary text-on-primary hover:bg-primary-hover">
+                  <span data-design-text-token="label-md" class="text-label-md">Quick add</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="text-caption text-on-surface-variant">Medium (40px)</span>
+                <button type="button" class="inline-flex items-center gap-sm h-10 px-lg rounded bg-primary text-on-primary hover:bg-primary-hover">
+                  <i class="ph ph-shopping-bag text-base" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="text-caption text-on-surface-variant">Large (48px)</span>
+                <button type="button" class="inline-flex items-center gap-sm h-12 px-xl rounded-md bg-primary text-on-primary hover:bg-primary-hover">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Proceed to checkout</span>
+                  <i class="ph ph-arrow-right text-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- States -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Interaction States</h3>
+            <div class="flex flex-wrap items-center gap-lg">
+              <div class="flex flex-col items-start gap-xs">
+                <span class="text-caption text-on-surface-variant">Default</span>
+                <button type="button" class="h-10 px-lg rounded bg-primary text-on-primary text-label-lg">Default</button>
+              </div>
+              <div class="flex flex-col items-start gap-xs">
+                <span class="text-caption text-on-surface-variant">Hover</span>
+                <button type="button" class="h-10 px-lg rounded bg-primary-hover text-on-primary text-label-lg">Hover</button>
+              </div>
+              <div class="flex flex-col items-start gap-xs">
+                <span class="text-caption text-on-surface-variant">Active</span>
+                <button type="button" class="h-10 px-lg rounded bg-primary-active text-on-primary text-label-lg">Active</button>
+              </div>
+              <div class="flex flex-col items-start gap-xs">
+                <span class="text-caption text-on-surface-variant">Focus</span>
+                <button type="button" class="h-10 px-lg rounded bg-primary text-on-primary ring-2 ring-primary ring-offset-2 text-label-lg">Focused</button>
+              </div>
+              <div class="flex flex-col items-start gap-xs">
+                <span class="text-caption text-on-surface-variant">Disabled</span>
+                <button type="button" disabled class="h-10 px-lg rounded border border-outline-variant bg-surface-variant text-on-surface-variant cursor-not-allowed text-label-lg">Disabled</button>
+              </div>
+              <div class="flex flex-col items-start gap-xs">
+                <span class="text-caption text-on-surface-variant">Loading</span>
+                <button type="button" aria-busy="true" class="inline-flex items-center gap-sm h-10 px-lg rounded bg-primary-hover text-on-primary cursor-wait text-label-lg">
+                  <i class="ph ph-spinner-gap animate-spin text-lg" aria-hidden="true"></i>
+                  <span>Processing</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Form Components -->
+      <section id="forms" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">06 · Form Components</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Inputs, Controls &amp; Validation States</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Accessible form fields with realistic marketplace values, helper text, and error recovery.</p>
+        </header>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-xl grid grid-cols-1 md:grid-cols-2 gap-xl">
+          <!-- Text Input (Default) -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Full name (Default)</span>
+            <input type="text" placeholder="e.g. Layla Hassan" class="h-11 px-md rounded-sm border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Matches the recipient on your shipping label.</span>
+          </label>
+
+          <!-- Email Input (Focused visual) -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Email address (Focused)</span>
+            <div class="relative flex items-center">
+              <i class="ph ph-envelope-simple absolute left-md text-lg text-primary" aria-hidden="true"></i>
+              <input type="email" value="layla.hassan@minta.shop" class="w-full h-11 pl-3xl pr-md rounded-sm border border-primary ring-2 ring-primary/20 bg-surface text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:outline-none">
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Receipts and tracking links go here.</span>
+          </label>
+
+          <!-- Phone Input (Filled) -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Phone number (Filled)</span>
+            <div class="relative flex items-center">
+              <i class="ph ph-phone absolute left-md text-lg text-on-surface-variant" aria-hidden="true"></i>
+              <input type="tel" value="+971 50 482 1930" class="w-full h-11 pl-3xl pr-md rounded-sm border border-outline-variant bg-surface text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Number Input (Error) -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Gift card amount (Error)</span>
+            <input type="number" value="5" aria-invalid="true" class="h-11 px-md rounded-sm border border-error bg-error-container/30 text-body-md text-on-surface tabular-nums focus:ring-2 focus:ring-error focus:outline-none">
+            <span role="alert" data-design-text-token="body-sm" class="inline-flex items-center gap-xs text-body-sm text-error">
+              <i class="ph ph-warning-circle text-base" aria-hidden="true"></i>
+              Minimum gift card value is $15.00.
+            </span>
+          </label>
+
+          <!-- Password Input -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <i class="ph ph-lock-simple absolute left-md text-lg text-on-surface-variant" aria-hidden="true"></i>
+              <input type="password" value="••••••••••••" class="w-full h-11 pl-3xl pr-3xl rounded-sm border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <i class="ph ph-eye absolute right-md text-lg text-on-surface-variant" aria-hidden="true"></i>
+            </div>
+          </label>
+
+          <!-- Search Input -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Marketplace Search</span>
+            <div class="relative flex items-center">
+              <i class="ph ph-magnifying-glass absolute left-md text-lg text-on-surface-variant" aria-hidden="true"></i>
+              <input type="search" placeholder="Search linen, ceramics, skincare..." class="w-full h-11 pl-3xl pr-md rounded-full border border-outline-variant bg-surface-muted text-body-md text-on-surface focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Select Dropdown -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Delivery speed</span>
+            <select class="h-11 px-md rounded-sm border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option>Standard Courier (2–3 business days)</option>
+              <option>Express Next-Day Delivery</option>
+              <option>Click &amp; Collect — Dubai Mall</option>
+            </select>
+          </label>
+
+          <!-- Disabled Input -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Currency (Disabled)</span>
+            <input type="text" value="USD ($)" disabled class="h-11 px-md rounded-sm border border-outline-variant bg-surface-variant text-body-md text-on-surface-variant cursor-not-allowed">
+          </label>
+
+          <!-- Textarea -->
+          <label class="flex flex-col gap-xs md:col-span-2">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Delivery instructions</span>
+            <textarea rows="2" placeholder="Leave package with building concierge..." class="p-md rounded-sm border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+          </label>
+
+          <!-- Checkboxes & Radio Group -->
+          <div class="flex flex-col gap-md">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Checkboxes</span>
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-xs border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Plastic-free eco packaging (selected)</span>
+            </label>
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 rounded-xs border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Include a handwritten gift note</span>
+            </label>
+          </div>
+
+          <fieldset class="flex flex-col gap-md">
+            <legend data-design-text-token="label-md" class="text-label-md text-on-surface mb-xs">Payment method (Radio Group)</legend>
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="radio" name="payment" checked class="w-4 h-4 border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Credit or Debit Card</span>
+            </label>
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="radio" name="payment" class="w-4 h-4 border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Cash on Delivery</span>
+            </label>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 7. Selection & Filtering Components -->
+      <section id="selection" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">07 · Selection &amp; Filtering</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Chips, Sort, Price Range, Quantity &amp; Toggle</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Interactive marketplace controls for catalog browsing and cart adjustments.</p>
+        </header>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-2xl">
+          <!-- Chips -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Filter &amp; Category Chips</span>
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" aria-pressed="true" class="inline-flex items-center gap-xs h-9 px-lg rounded-full bg-primary text-on-primary text-label-md">
+                <i class="ph ph-check text-base" aria-hidden="true"></i>
+                <span>In Stock</span>
+              </button>
+              <button type="button" aria-pressed="false" class="inline-flex items-center gap-xs h-9 px-lg rounded-full border border-outline-variant bg-surface text-on-surface hover:border-primary text-label-md">
+                <span>Under $50</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-xs h-9 px-lg rounded-full bg-surface-muted border border-outline-variant text-on-surface hover:bg-primary-container text-label-md">
+                <i class="ph ph-t-shirt text-base text-primary" aria-hidden="true"></i>
+                <span>Fashion</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-xs h-9 px-lg rounded-full bg-surface-muted border border-outline-variant text-on-surface hover:bg-primary-container text-label-md">
+                <i class="ph ph-headphones text-base text-primary" aria-hidden="true"></i>
+                <span>Electronics</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-xs h-9 px-lg rounded-full bg-surface-muted border border-outline-variant text-on-surface hover:bg-primary-container text-label-md">
+                <i class="ph ph-sparkle text-base text-primary" aria-hidden="true"></i>
+                <span>Beauty</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort, Price Range, Quantity, Toggle -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl items-start">
+            <!-- Sort Dropdown -->
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Sort Dropdown</span>
+              <select class="h-11 px-md rounded-sm border border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option>Sort: Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Highest Rated</option>
+              </select>
+            </div>
+
+            <!-- Price Range Selector -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface">Price Range</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-primary tabular-nums">$20 – $180</span>
+              </div>
+              <input type="range" min="10" max="300" value="180" class="w-full accent-primary cursor-pointer mt-sm">
+              <div class="flex justify-between text-caption text-on-surface-variant tabular-nums">
+                <span>$10</span>
+                <span>$300</span>
+              </div>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Quantity Selector</span>
+              <div class="inline-flex items-center h-10 w-fit rounded-sm border border-outline-variant bg-surface">
+                <button type="button" onclick="var el=this.nextElementSibling; el.textContent=Math.max(1,parseInt(el.textContent)-1)" aria-label="Decrease quantity" class="w-10 h-full flex items-center justify-center text-on-surface hover:bg-surface-muted">
+                  <i class="ph ph-minus text-base" aria-hidden="true"></i>
+                </button>
+                <span data-design-text-token="label-lg" class="w-10 text-center text-label-lg text-on-surface tabular-nums">2</span>
+                <button type="button" onclick="var el=this.previousElementSibling; el.textContent=parseInt(el.textContent)+1" aria-label="Increase quantity" class="w-10 h-full flex items-center justify-center text-on-surface hover:bg-surface-muted">
+                  <i class="ph ph-plus text-base" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Toggle Switch -->
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Toggle Switch</span>
+              <label class="inline-flex items-center gap-md cursor-pointer pt-xs">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="relative w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary transition-colors after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Same-day delivery</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Feedback Components -->
+      <section id="feedback" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">08 · Feedback Components</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Toasts, Alerts, Loaders &amp; States</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Clear status communication without visual noise.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <!-- Toasts -->
+          <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Toast Notifications</h3>
+            <div role="status" class="flex items-center gap-md p-md rounded-md bg-on-surface text-surface">
+              <i class="ph-fill ph-check-circle text-lg text-secondary shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="text-body-sm flex-1">Added Organic Canvas Tote to cart.</span>
+              <button type="button" class="text-label-sm text-accent hover:underline">View</button>
+            </div>
+            <div role="status" class="flex items-center gap-md p-md rounded-md bg-error-container text-on-error-container border border-error/20">
+              <i class="ph-fill ph-x-circle text-lg text-error shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="text-body-sm flex-1">Unable to apply promo code.</span>
+            </div>
+            <div role="status" class="flex items-center gap-md p-md rounded-md bg-warning-container text-on-warning-container border border-warning/20">
+              <i class="ph-fill ph-warning text-lg text-warning shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="text-body-sm flex-1">Low stock: only 2 units remaining.</span>
+            </div>
+            <div role="status" class="flex items-center gap-md p-md rounded-md bg-info-container text-on-info-container border border-info/20">
+              <i class="ph-fill ph-info text-lg text-info shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="text-body-sm flex-1">Free shipping unlocked at $75.00.</span>
+            </div>
+          </div>
+
+          <!-- Alerts, Spinner & Skeleton -->
+          <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-lg">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Alerts, Spinner &amp; Skeleton</h3>
+            <div role="alert" class="flex items-start gap-md p-md rounded-md bg-success-container text-on-success-container border border-success/20">
+              <i class="ph-fill ph-check-circle text-xl text-success shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div>
+                <p data-design-text-token="label-md" class="text-label-md">Order confirmed</p>
+                <p data-design-text-token="body-sm" class="text-body-sm">Your receipt has been emailed to layla.hassan@minta.shop.</p>
+              </div>
+            </div>
+            <div role="alert" class="flex items-start gap-md p-md rounded-md bg-error-container text-on-error-container border border-error/20">
+              <i class="ph-fill ph-warning-circle text-xl text-error shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div>
+                <p data-design-text-token="label-md" class="text-label-md">Payment declined</p>
+                <p data-design-text-token="body-sm" class="text-body-sm">Check your card expiration date and try again.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-lg pt-sm">
+              <div class="flex items-center gap-md">
+                <i class="ph ph-spinner-gap animate-spin text-2xl text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Loading catalog...</span>
+              </div>
+              <!-- Skeleton Loader -->
+              <div class="flex items-center gap-sm flex-1 max-w-xs" aria-hidden="true">
+                <div class="w-10 h-10 rounded-md bg-surface-variant"></div>
+                <div class="flex-1 flex flex-col gap-xs">
+                  <div class="h-3 w-3/4 rounded-xs bg-surface-variant"></div>
+                  <div class="h-3 w-1/2 rounded-xs bg-surface-variant"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State & Error State -->
+          <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col items-center text-center gap-md">
+            <div class="w-12 h-12 rounded-full bg-surface-muted text-primary flex items-center justify-center">
+              <i class="ph ph-shopping-bag-open text-2xl" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Your cart is empty</h3>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant max-w-xs">Browse our curated essentials across fashion, home, and beauty to get started.</p>
+            <button type="button" class="h-10 px-lg rounded bg-primary text-on-primary hover:bg-primary-hover text-label-lg">Explore marketplace</button>
+          </div>
+
+          <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col items-center text-center gap-md">
+            <div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center">
+              <i class="ph ph-wifi-slash text-2xl" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Couldn&#39;t load products</h3>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant max-w-xs">Something interrupted the connection. Please refresh to try again.</p>
+            <button type="button" class="h-10 px-lg rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted text-label-lg">Retry</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Display Components -->
+      <section id="display" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">09 · Display Components</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Product Cards, Category Cards, Badges &amp; Ratings</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Clean product presentation designed for multi-category scanning.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+          <!-- 1. Discounted + Wishlist Inactive -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden hover:border-primary/50 transition-colors">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkT8IgTmz08_qhD6O0kU6ZDey27nIMxh0Inq4e-DmlboN8GZJwUJUw1XZDBCBKhYSxGbY9N5Js_gFpZnMegI2jXolM1qUmO7t9o1GOg_u0cOkeMj-MudOfK_noq1cp-NA0ihbedeERZjdPQfNy8Vcu0qvcjykb_RBs9dLAyAIgVndwiF9EDzQts0xGCOl7mjxvjTOSF9QzYoXTY6YgFqIXxc1EKt1QD_EDi7qDo2avYrnjBJulGpJF2brBI1mN" alt="Organic Canvas Market Tote" class="w-full h-full object-cover">
+              <span data-design-text-token="label-sm" class="absolute top-md left-md px-sm py-xs rounded-xs bg-accent-container text-on-accent-container text-label-sm">-20%</span>
+              <button type="button" aria-label="Add to wishlist" aria-pressed="false" class="absolute top-md right-md w-9 h-9 rounded-full bg-surface/95 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary">
+                <i class="ph ph-heart text-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Discounted · Wishlist Off</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-success">In Stock</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface line-clamp-2">Organic Canvas Market Tote</h3>
+              <div class="flex items-center gap-xs">
+                <i class="ph-fill ph-star text-accent text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">4.8</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">(124)</span>
+              </div>
+              <div class="flex items-baseline gap-sm mt-auto pt-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$48.00</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant line-through tabular-nums">$60.00</span>
+              </div>
+            </div>
+            <footer class="px-lg pb-lg">
+              <button type="button" class="w-full h-10 rounded bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center justify-center gap-sm text-label-lg">
+                <i class="ph ph-shopping-bag text-base" aria-hidden="true"></i>
+                <span>Add to cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2. Normal + Low Stock + Wishlist Active -->
+          <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden hover:border-primary/50 transition-colors">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtKMs6o6nmWqETJ2ZTwjeNs0RjiSX2kMUOZVK1E3vVT4I8Pxbv0DNUAVxD_hMbaelrzpVG4eUaBeyZLVZaLcCDDUjt2NJa-1Ye8wOWUZW989QJACleLBLo3hqWNtI7eQhr3Fy5rdW8lte_Lg7dmN2cJV-rYkUBcuqx9GhJMCtltjWEIrQwiJqw9uhILldlwLalp5IQpCiEc4EFNCwtpOX7W3AKLX6Ex2ZCCy69E_YfrVorczWhDiXg0fApKlz7HCTV" alt="Matte Ceramic Pour-Over Kettle" class="w-full h-full object-cover">
+              <button type="button" aria-label="Saved to wishlist" aria-pressed="true" class="absolute top-md right-md w-9 h-9 rounded-full bg-primary-container border border-primary/30 flex items-center justify-center text-primary">
+                <i class="ph-fill ph-heart text-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Low Stock · Wishlist On</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-warning">Only 2 left</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface line-clamp-2">Matte Ceramic Kettle</h3>
+              <div class="flex items-center gap-xs">
+                <i class="ph-fill ph-star text-accent text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">4.9</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">(89)</span>
+              </div>
+              <div class="flex items-baseline gap-sm mt-auto pt-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$84.00</span>
+              </div>
+            </div>
+            <footer class="px-lg pb-lg">
+              <button type="button" class="w-full h-10 rounded bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center justify-center gap-sm text-label-lg">
+                <i class="ph ph-shopping-bag text-base" aria-hidden="true"></i>
+                <span>Add to cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 3. Normal + Long Product Name (2-line clamp) -->
+          <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden hover:border-primary/50 transition-colors">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwWwVhqroEwocvL1AMTdeVK_ub47XhgLC2z-bUak0HldoD9Lpp7aLCiv0Xhxixh_-hr1TkT8l4MsJn7Xqj8iRB_aNusUP1mKBmnivFryYm_lPUgunYOC3nDIr1ImHZGJeXKBRRVsMfWbaLaHqfeVn3Oqm0CH4HQlcVnH9qMQwO1J1I1dL1Rcoad8Zg9FwxyAn5h4o9EKbQk2ZwQQixfoWTrNGfeMv3m0CMPFKXqbi8nvtDrNThXjq-TFXb_-Wi7EGb" alt="Botanical Facial Serum" class="w-full h-full object-cover">
+              <button type="button" aria-label="Add to wishlist" aria-pressed="false" class="absolute top-md right-md w-9 h-9 rounded-full bg-surface/95 border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary">
+                <i class="ph ph-heart text-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Long Title Clamp</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-success">In Stock</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface line-clamp-2">Botanical Facial Serum with Cold-Pressed Rosehip &amp; Vitamin E Oil</h3>
+              <div class="flex items-center gap-xs">
+                <i class="ph-fill ph-star text-accent text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">4.7</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant tabular-nums">(56)</span>
+              </div>
+              <div class="flex items-baseline gap-sm mt-auto pt-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$42.00</span>
+              </div>
+            </div>
+            <footer class="px-lg pb-lg">
+              <button type="button" class="w-full h-10 rounded bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center justify-center gap-sm text-label-lg">
+                <i class="ph ph-shopping-bag text-base" aria-hidden="true"></i>
+                <span>Add to cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 4. Out of Stock -->
+          <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+            <div class="relative aspect-[4/3] bg-surface-variant overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkT8IgTmz08_qhD6O0kU6ZDey27nIMxh0Inq4e-DmlboN8GZJwUJUw1XZDBCBKhYSxGbY9N5Js_gFpZnMegI2jXolM1qUmO7t9o1GOg_u0cOkeMj-MudOfK_noq1cp-NA0ihbedeERZjdPQfNy8Vcu0qvcjykb_RBs9dLAyAIgVndwiF9EDzQts0xGCOl7mjxvjTOSF9QzYoXTY6YgFqIXxc1EKt1QD_EDi7qDo2avYrnjBJulGpJF2brBI1mN" alt="Heavyweight Linen Travel Pouch" class="w-full h-full object-cover grayscale opacity-75">
+              <span data-design-text-token="label-sm" class="absolute top-md left-md px-sm py-xs rounded-xs bg-error-container text-on-error-container text-label-sm">Out of stock</span>
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Out of Stock State</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-error">Sold out</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface line-clamp-2">Linen Travel Pouch</h3>
+              <div class="flex items-baseline gap-sm mt-auto pt-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-variant tabular-nums">$28.00</span>
+              </div>
+            </div>
+            <footer class="px-lg pb-lg">
+              <button type="button" disabled class="w-full h-10 rounded border border-outline-variant bg-surface-variant text-on-surface-variant cursor-not-allowed inline-flex items-center justify-center gap-sm text-label-lg">
+                <span>Notify when back</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 5. Loading Image State -->
+          <article aria-busy="true" class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+            <div class="relative aspect-[4/3] bg-surface-variant flex flex-col items-center justify-center gap-xs text-on-surface-variant">
+              <i class="ph ph-spinner-gap animate-spin text-2xl text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="caption" class="text-caption">Loading image...</span>
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-sm">
+              <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Loading Image State</span>
+              <div class="h-5 w-4/5 rounded-xs bg-surface-variant"></div>
+              <div class="h-4 w-1/3 rounded-xs bg-surface-variant mt-xs"></div>
+              <div class="h-5 w-1/4 rounded-xs bg-surface-variant mt-auto pt-xs"></div>
+            </div>
+            <footer class="px-lg pb-lg">
+              <div class="w-full h-10 rounded bg-surface-variant"></div>
+            </footer>
+          </article>
+
+          <!-- 6. Failed Image Fallback State -->
+          <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+            <div class="relative aspect-[4/3] bg-surface-muted border-b border-outline-variant flex flex-col items-center justify-center gap-xs text-on-surface-variant">
+              <i class="ph ph-image-broken text-3xl" aria-hidden="true"></i>
+              <span data-design-text-token="caption" class="text-caption">Image unavailable</span>
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Image Fallback</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-success">In Stock</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface line-clamp-2">Stoneware Espresso Cup Set</h3>
+              <div class="flex items-baseline gap-sm mt-auto pt-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$36.00</span>
+              </div>
+            </div>
+            <footer class="px-lg pb-lg">
+              <button type="button" class="w-full h-10 rounded bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center justify-center gap-sm text-label-lg">
+                <i class="ph ph-shopping-bag text-base" aria-hidden="true"></i>
+                <span>Add to cart</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Category Card + Badges Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+          <a href="#display" class="flex items-center gap-lg bg-surface rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwWwVhqroEwocvL1AMTdeVK_ub47XhgLC2z-bUak0HldoD9Lpp7aLCiv0Xhxixh_-hr1TkT8l4MsJn7Xqj8iRB_aNusUP1mKBmnivFryYm_lPUgunYOC3nDIr1ImHZGJeXKBRRVsMfWbaLaHqfeVn3Oqm0CH4HQlcVnH9qMQwO1J1I1dL1Rcoad8Zg9FwxyAn5h4o9EKbQk2ZwQQixfoWTrNGfeMv3m0CMPFKXqbi8nvtDrNThXjq-TFXb_-Wi7EGb" alt="Beauty &amp; Skincare" class="w-20 h-20 rounded-md object-cover shrink-0">
+            <div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-primary">Category Card</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Clean Beauty</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">142 curated essentials</p>
+            </div>
+          </a>
+
+          <div class="bg-surface rounded-lg border border-outline-variant p-lg flex flex-col justify-center gap-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Badges &amp; Status</h3>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="px-sm py-xs rounded-xs bg-primary-container text-on-primary-container text-label-sm">New Arrival</span>
+              <span class="px-sm py-xs rounded-xs bg-accent-container text-on-accent-container text-label-sm">Save 20%</span>
+              <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container text-label-sm">Delivered</span>
+              <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container text-label-sm">Processing</span>
+              <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container text-label-sm">Sold Out</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Navigation Components -->
+      <section id="navigation" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">10 · Navigation Components</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Desktop Nav, Breadcrumbs, Pagination, Tabs &amp; Mobile Nav</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Clear wayfinding across desktop and mobile viewports.</p>
+        </header>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-2xl">
+          <!-- Desktop Nav -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Desktop Navigation Bar</span>
+            <nav aria-label="Marketplace categories" class="flex flex-wrap items-center justify-between gap-md p-md rounded-md bg-surface-muted border border-outline-variant">
+              <div class="flex items-center gap-sm">
+                <a href="#navigation" class="px-md py-sm rounded-sm bg-primary text-on-primary text-label-md">All Products</a>
+                <a href="#navigation" class="px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface hover:text-on-surface text-label-md">Fashion</a>
+                <a href="#navigation" class="px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface hover:text-on-surface text-label-md">Electronics</a>
+                <a href="#navigation" class="px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface hover:text-on-surface text-label-md">Beauty</a>
+                <a href="#navigation" class="px-md py-sm rounded-sm text-on-surface-variant hover:bg-surface hover:text-on-surface text-label-md">Lifestyle</a>
+              </div>
+              <div class="flex items-center gap-sm text-on-surface">
+                <i class="ph ph-shopping-bag text-xl" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="text-label-md tabular-nums">Cart (2)</span>
+              </div>
+            </nav>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+            <!-- Breadcrumbs -->
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Breadcrumbs</span>
+              <nav aria-label="Breadcrumb" class="flex items-center gap-sm text-body-sm text-on-surface-variant">
+                <a href="#navigation" class="hover:text-primary">Home</a>
+                <i class="ph ph-caret-right text-xs" aria-hidden="true"></i>
+                <a href="#navigation" class="hover:text-primary">Lifestyle</a>
+                <i class="ph ph-caret-right text-xs" aria-hidden="true"></i>
+                <span class="text-on-surface font-medium">Canvas Tote</span>
+              </nav>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Pagination</span>
+              <nav aria-label="Pagination" class="flex items-center gap-xs">
+                <button type="button" aria-label="Previous page" class="w-9 h-9 rounded-sm border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-muted">
+                  <i class="ph ph-caret-left text-base" aria-hidden="true"></i>
+                </button>
+                <button type="button" aria-current="page" class="w-9 h-9 rounded-sm bg-primary text-on-primary text-label-md tabular-nums">1</button>
+                <button type="button" class="w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:bg-surface-muted text-label-md tabular-nums">2</button>
+                <button type="button" class="w-9 h-9 rounded-sm border border-outline-variant text-on-surface hover:bg-surface-muted text-label-md tabular-nums">3</button>
+                <button type="button" aria-label="Next page" class="w-9 h-9 rounded-sm border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-muted">
+                  <i class="ph ph-caret-right text-base" aria-hidden="true"></i>
+                </button>
+              </nav>
+            </div>
+          </div>
+
+          <!-- Tabs + Mobile Bottom Nav -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-start">
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Product details" class="flex items-center gap-xl border-b border-outline-variant">
+                <button role="tab" aria-selected="true" class="pb-sm border-b-2 border-primary text-primary text-label-lg">Overview</button>
+                <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface text-label-lg">Materials</button>
+                <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface text-label-lg">Shipping</button>
+              </div>
+              <p data-design-text-token="body-sm" class="pt-md text-body-sm text-on-surface-variant">100% organic cotton canvas with reinforced interior laptop sleeve.</p>
+            </div>
+
+            <!-- Mobile Bottom Navigation Bar -->
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Mobile Bottom Navigation</span>
+              <nav aria-label="Mobile navigation" class="grid grid-cols-4 bg-surface-muted border border-outline-variant rounded-lg p-sm">
+                <a href="#navigation" class="flex flex-col items-center gap-xs py-xs text-primary">
+                  <i class="ph-fill ph-house text-xl" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="text-label-sm">Home</span>
+                </a>
+                <a href="#navigation" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant">
+                  <i class="ph ph-squares-four text-xl" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="text-label-sm">Shop</span>
+                </a>
+                <a href="#navigation" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant">
+                  <i class="ph ph-shopping-bag text-xl" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="text-label-sm">Cart</span>
+                </a>
+                <a href="#navigation" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant">
+                  <i class="ph ph-user text-xl" aria-hidden="true"></i>
+                  <span data-design-text-token="label-sm" class="text-label-sm">Account</span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Overlay Components -->
+      <section id="overlays" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">11 · Overlay Components</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Modals, Confirmation Dialogs, Drawers &amp; Bottom Sheets</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Elevated surfaces with clear headers, close controls, and focused action footers.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+          <!-- Standard Modal -->
+          <div class="bg-surface-variant/60 rounded-lg p-lg border border-outline-variant flex items-center justify-center">
+            <div class="w-full bg-surface rounded-xl border border-outline-variant p-xl shadow-md flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <div>
+                  <span data-design-text-token="caption" class="text-caption text-primary">Modal</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Save delivery address</h3>
+                </div>
+                <button type="button" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface-variant">
+                  <i class="ph ph-x text-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Store this address for faster one-tap checkout on future MINTA orders.</p>
+              <div class="flex justify-end gap-sm pt-sm">
+                <button type="button" class="h-10 px-lg rounded border border-outline-variant text-on-surface hover:bg-surface-muted text-label-lg">Cancel</button>
+                <button type="button" class="h-10 px-lg rounded bg-primary text-on-primary hover:bg-primary-hover text-label-lg">Save address</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirmation Dialog -->
+          <div class="bg-surface-variant/60 rounded-lg p-lg border border-outline-variant flex items-center justify-center">
+            <div class="w-full bg-surface rounded-xl border border-outline-variant p-xl shadow-md flex flex-col gap-md">
+              <div class="flex items-center gap-sm">
+                <i class="ph-fill ph-warning-circle text-xl text-error" aria-hidden="true"></i>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Remove item from cart?</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-balance">Matte Ceramic Kettle will be removed from your shopping bag.</p>
+              <div class="flex justify-end gap-sm pt-sm">
+                <button type="button" class="h-10 px-lg rounded border border-outline-variant text-on-surface hover:bg-surface-muted text-label-lg">Keep item</button>
+                <button type="button" class="h-10 px-lg rounded bg-error text-on-error hover:opacity-90 text-label-lg">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Drawer Preview -->
+          <div class="bg-surface-variant/60 rounded-lg p-lg border border-outline-variant flex justify-end">
+            <div class="w-full max-w-sm bg-surface rounded-l-xl border border-outline-variant p-xl shadow-md flex flex-col justify-between gap-lg">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Side Drawer (Cart)</h3>
+                <button type="button" aria-label="Close drawer" class="w-8 h-8 rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface-variant">
+                  <i class="ph ph-x text-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="flex items-center justify-between text-body-sm text-on-surface">
+                <span>Subtotal (2 items)</span>
+                <span class="font-semibold tabular-nums">$132.00</span>
+              </div>
+              <button type="button" class="w-full h-10 rounded bg-primary text-on-primary text-label-lg">Checkout</button>
+            </div>
+          </div>
+
+          <!-- Mobile Bottom Sheet Preview -->
+          <div class="bg-surface-variant/60 rounded-lg p-lg border border-outline-variant flex items-end justify-center">
+            <div class="w-full max-w-sm bg-surface rounded-t-2xl border border-outline-variant p-xl shadow-md flex flex-col gap-md">
+              <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Mobile Bottom Sheet</h3>
+                <button type="button" aria-label="Close sheet" class="w-8 h-8 rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface-variant">
+                  <i class="ph ph-x text-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Filter by price, rating, and availability on small screens.</p>
+              <button type="button" class="w-full h-10 rounded bg-primary text-on-primary text-label-lg">Apply filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Layout Components -->
+      <section id="layout" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">12 · Layout Components</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Containers, Section Headers, Dividers &amp; Horizontal Lists</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Structural primitives for composing future MINTA marketplace pages.</p>
+        </header>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-xl">
+          <!-- Section Header -->
+          <div class="flex flex-wrap items-end justify-between gap-md">
+            <div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-primary">Section Header</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">New Season Arrivals</h3>
+            </div>
+            <a href="#layout" class="inline-flex items-center gap-xs text-label-md text-primary hover:underline">
+              <span>View all</span>
+              <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Section Divider -->
+          <hr class="border-outline-variant">
+
+          <!-- Horizontal Product List Container -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Horizontal Product List Container</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+              <div class="p-lg rounded-md bg-surface-muted border border-outline-variant flex items-center gap-md">
+                <div class="w-12 h-12 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i class="ph ph-t-shirt text-xl" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="text-label-md text-on-surface">Linen Overshirt</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">$68.00</p>
+                </div>
+              </div>
+              <div class="p-lg rounded-md bg-surface-muted border border-outline-variant flex items-center gap-md">
+                <div class="w-12 h-12 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i class="ph ph-speaker-high text-xl" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="text-label-md text-on-surface">Acoustic Speaker</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">$129.00</p>
+                </div>
+              </div>
+              <div class="p-lg rounded-md bg-surface-muted border border-outline-variant flex items-center gap-md">
+                <div class="w-12 h-12 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i class="ph ph-drop text-xl" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="text-label-md text-on-surface">Botanical Serum</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">$42.00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Responsive Mobile Adaptations -->
+      <section id="responsive" class="flex flex-col gap-xl scroll-mt-2xl">
+        <header class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-primary">13 · Responsive Behavior (390px Mobile)</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Mobile Layout &amp; Interaction Adaptations</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Components adapt structurally for touch ergonomics rather than shrinking desktop layouts.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <!-- Mobile Frame 1: Filter Chips, Inputs, Select & Product Card -->
+          <div class="bg-surface-variant/60 rounded-xl border border-outline-variant p-lg flex justify-center">
+            <div class="w-full max-w-sm bg-background rounded-xl border border-outline-variant p-lg flex flex-col gap-lg">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface">Catalog &amp; Form (390px)</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">16px gutter</span>
+              </div>
+
+              <!-- Horizontal Scrollable Filter Chips -->
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Filter Chips: Single-row horizontal scroll</span>
+                <div class="flex items-center gap-sm overflow-x-auto pb-xs">
+                  <button type="button" class="shrink-0 h-9 px-md rounded-full bg-primary text-on-primary text-label-md">All</button>
+                  <button type="button" class="shrink-0 h-9 px-md rounded-full border border-outline-variant bg-surface text-on-surface text-label-md">Fashion</button>
+                  <button type="button" class="shrink-0 h-9 px-md rounded-full border border-outline-variant bg-surface text-on-surface text-label-md">Beauty</button>
+                  <button type="button" class="shrink-0 h-9 px-md rounded-full border border-outline-variant bg-surface text-on-surface text-label-md">Lifestyle</button>
+                </div>
+              </div>
+
+              <!-- Full-Width Stacked Input & Select -->
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Inputs &amp; Selects: 1-col, 44px touch target</span>
+                <input type="search" placeholder="Search products..." class="w-full h-11 px-md rounded-sm border border-outline-variant bg-surface text-body-sm text-on-surface">
+                <select class="w-full h-11 px-md rounded-sm border border-outline-variant bg-surface text-body-sm text-on-surface">
+                  <option>Sort: Featured</option>
+                  <option>Price: Low to High</option>
+                </select>
+              </div>
+
+              <!-- Compact Horizontal Mobile Product Card -->
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Product Card: Horizontal compact list option</span>
+                <article class="flex bg-surface rounded-lg border border-outline-variant overflow-hidden p-sm gap-md items-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkT8IgTmz08_qhD6O0kU6ZDey27nIMxh0Inq4e-DmlboN8GZJwUJUw1XZDBCBKhYSxGbY9N5Js_gFpZnMegI2jXolM1qUmO7t9o1GOg_u0cOkeMj-MudOfK_noq1cp-NA0ihbedeERZjdPQfNy8Vcu0qvcjykb_RBs9dLAyAIgVndwiF9EDzQts0xGCOl7mjxvjTOSF9QzYoXTY6YgFqIXxc1EKt1QD_EDi7qDo2avYrnjBJulGpJF2brBI1mN" alt="Organic Canvas Tote" class="w-20 h-20 rounded-md object-cover shrink-0">
+                  <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                    <h4 data-design-text-token="label-lg" class="text-label-lg text-on-surface truncate">Organic Canvas Tote</h4>
+                    <span data-design-text-token="label-md" class="text-label-md text-on-surface tabular-nums">$48.00</span>
+                    <button type="button" class="w-full h-9 rounded bg-primary text-on-primary text-label-md">Add to cart</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Frame 2: Stacked Buttons + Bottom Sheet (adapting Modal/Drawer) -->
+          <div class="bg-surface-variant/60 rounded-xl border border-outline-variant p-lg flex justify-center">
+            <div class="w-full max-w-sm bg-background rounded-xl border border-outline-variant p-lg flex flex-col justify-between gap-lg">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface">Actions &amp; Overlays (390px)</span>
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Thumb-zone</span>
+              </div>
+
+              <!-- Full-width Stacked Buttons -->
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Buttons: Full-width 48px stacked CTAs</span>
+                <button type="button" class="w-full h-12 rounded-md bg-primary text-on-primary text-label-lg">Proceed to checkout</button>
+                <button type="button" class="w-full h-12 rounded-md border border-outline bg-surface text-on-surface text-label-lg">Continue shopping</button>
+              </div>
+
+              <!-- Modal/Drawer adapted to Mobile Bottom Sheet -->
+              <div class="bg-surface rounded-t-2xl border border-outline-variant p-lg shadow-md flex flex-col gap-md">
+                <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+                <div class="flex items-center justify-between">
+                  <h4 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Filters (Bottom Sheet)</h4>
+                  <button type="button" aria-label="Close sheet" class="w-8 h-8 rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface-variant">
+                    <i class="ph ph-x text-lg" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Desktop modals and side drawers convert to thumb-reachable bottom sheets on mobile.</p>
+                <button type="button" class="w-full h-11 rounded bg-primary text-on-primary text-label-lg">Show 24 results</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

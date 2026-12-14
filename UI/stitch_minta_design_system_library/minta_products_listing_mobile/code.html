@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINTA — All Products (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-deep-teal': '#155E63',
+        'secondary-muted-teal': '#5F9994',
+        'soft-sage-green': '#D5DFD0',
+        'surface-white': '#FFFFFF',
+        'deep-charcoal': '#252C2B',
+        'soft-gold': '#D5B98C',
+        'primary': '#155E63',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004F54',
+        'primary-active': '#00363A',
+        'primary-container': '#E3EFEF',
+        'on-primary-container': '#00363A',
+        'secondary': '#5F9994',
+        'on-secondary': '#00201E',
+        'secondary-container': '#E6F1F0',
+        'on-secondary-container': '#0C4F4B',
+        'accent': '#D5B98C',
+        'on-accent': '#271900',
+        'accent-container': '#F7EFE1',
+        'on-accent-container': '#3F2D0C',
+        'background': '#D5DFD0',
+        'on-background': '#252C2B',
+        'surface': '#FFFFFF',
+        'on-surface': '#252C2B',
+        'surface-variant': '#EBE7DD',
+        'on-surface-variant': '#4A5452',
+        'surface-muted': '#F9F7F2',
+        'outline': '#8B9291',
+        'outline-variant': '#DED9CD',
+        'success': '#1E7A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F5EC',
+        'on-success-container': '#003824',
+        'warning': '#865300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000C',
+        'info': '#1D6587',
+        'on-info': '#FFFFFF',
+        'info-container': '#E4F3FF',
+        'on-info-container': '#00344A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'arabic-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- 1. Compact Announcement Bar -->
+  <div class="bg-primary text-on-primary py-xs px-md text-center">
+    <p data-design-text-token="caption" class="text-caption inline-flex items-center justify-center gap-xs">
+      <i class="ph ph-truck text-sm" aria-hidden="true"></i>
+      <span>Free shipping on orders above $100</span>
+    </p>
+  </div>
+
+  <!-- 2. Compact Mobile Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="px-lg h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <button type="button" aria-label="Open menu" class="w-10 h-10 -ml-sm rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface">
+          <i class="ph ph-list text-xl" aria-hidden="true"></i>
+        </button>
+        <a href="#top" class="flex items-center gap-xs">
+          <div class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <i class="ph-fill ph-leaf text-lg" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">MINTA</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Wishlist" class="w-10 h-10 rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface">
+          <i class="ph ph-heart text-xl" aria-hidden="true"></i>
+        </button>
+        <button type="button" aria-label="Shopping cart with 2 items" class="relative h-10 px-md rounded-full bg-surface-muted border border-outline-variant flex items-center gap-xs text-on-surface">
+          <i class="ph ph-shopping-bag text-xl text-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" class="px-xs min-w-[20px] h-5 rounded-full bg-primary text-on-primary text-label-sm inline-flex items-center justify-center tabular-nums">2</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Accessible Full-Width Search -->
+    <div class="px-lg pb-md">
+      <label class="relative flex items-center w-full">
+        <span class="sr-only">Search marketplace</span>
+        <i class="ph ph-magnifying-glass absolute left-md text-lg text-on-surface-variant pointer-events-none" aria-hidden="true"></i>
+        <input type="search" placeholder="Search fashion, tech, home..." class="w-full h-11 pl-3xl pr-md rounded-full border border-outline-variant bg-surface-muted text-body-sm text-on-surface placeholder:text-on-surface-variant/80 focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 flex flex-col gap-xl p-lg">
+
+    <!-- 3. Breadcrumbs & Heading -->
+    <section class="flex flex-col gap-xs">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-caption text-on-surface-variant">
+        <a href="#top">Home</a>
+        <i class="ph ph-caret-right text-xs" aria-hidden="true"></i>
+        <a href="#top">Shop</a>
+        <i class="ph ph-caret-right text-xs" aria-hidden="true"></i>
+        <span class="text-on-surface font-medium">All Products</span>
+      </nav>
+      <div class="flex items-baseline justify-between gap-sm">
+        <h1 data-design-text-token="headline-xl-mobile" class="font-headline text-headline-xl-mobile text-on-surface">Discover Something You&#39;ll Love</h1>
+      </div>
+      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">48 curated products across 6 categories</p>
+    </section>
+
+    <!-- 4. Mobile Filter & Sort Controls + Active Chips -->
+    <section class="flex flex-col gap-md">
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="document.getElementById(&#39;mobile-filter-sheet&#39;).scrollIntoView({behavior:&#39;smooth&#39;})" class="h-11 px-md rounded-sm border border-outline-variant bg-surface text-on-surface inline-flex items-center justify-center gap-sm text-label-md">
+          <i class="ph ph-sliders-horizontal text-lg text-primary" aria-hidden="true"></i>
+          <span>Filters (3)</span>
+        </button>
+
+        <select aria-label="Sort products" class="h-11 px-md rounded-sm border border-outline-variant bg-surface text-label-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          <option>Sort: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Highest Rated</option>
+        </select>
+      </div>
+
+      <!-- Horizontal Scrollable Active Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs">
+        <span class="shrink-0 inline-flex items-center gap-xs h-8 pl-md pr-sm rounded-full bg-primary text-on-primary">
+          <span data-design-text-token="label-sm" class="text-label-sm">Fashion</span>
+          <button type="button" aria-label="Remove Fashion filter" class="w-5 h-5 rounded-full flex items-center justify-center">
+            <i class="ph ph-x text-xs" aria-hidden="true"></i>
+          </button>
+        </span>
+        <span class="shrink-0 inline-flex items-center gap-xs h-8 pl-md pr-sm rounded-full bg-primary text-on-primary">
+          <span data-design-text-token="label-sm" class="text-label-sm">Accessories</span>
+          <button type="button" aria-label="Remove Accessories filter" class="w-5 h-5 rounded-full flex items-center justify-center">
+            <i class="ph ph-x text-xs" aria-hidden="true"></i>
+          </button>
+        </span>
+        <span class="shrink-0 inline-flex items-center gap-xs h-8 pl-md pr-sm rounded-full bg-surface border border-outline-variant text-on-surface">
+          <span data-design-text-token="label-sm" class="text-label-sm">$20 – $180</span>
+          <button type="button" aria-label="Remove price filter" class="w-5 h-5 rounded-full flex items-center justify-center">
+            <i class="ph ph-x text-xs" aria-hidden="true"></i>
+          </button>
+        </span>
+      </div>
+    </section>
+
+    <!-- 5. Two-Column Mobile Product Grid -->
+    <section class="grid grid-cols-2 gap-md items-stretch">
+      <!-- Card 1 -->
+      <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+        <div class="relative aspect-square bg-surface-muted overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkT8IgTmz08_qhD6O0kU6ZDey27nIMxh0Inq4e-DmlboN8GZJwUJUw1XZDBCBKhYSxGbY9N5Js_gFpZnMegI2jXolM1qUmO7t9o1GOg_u0cOkeMj-MudOfK_noq1cp-NA0ihbedeERZjdPQfNy8Vcu0qvcjykb_RBs9dLAyAIgVndwiF9EDzQts0xGCOl7mjxvjTOSF9QzYoXTY6YgFqIXxc1EKt1QD_EDi7qDo2avYrnjBJulGpJF2brBI1mN" alt="Organic Canvas Tote" class="w-full h-full object-cover">
+          <span data-design-text-token="label-sm" class="absolute top-sm left-sm px-xs py-0.5 rounded-xs bg-accent-container text-on-accent-container text-label-sm">-20%</span>
+          <button type="button" aria-label="Add to wishlist" class="absolute top-sm right-sm w-8 h-8 rounded-full bg-surface/95 border border-outline-variant flex items-center justify-center text-on-surface">
+            <i class="ph ph-heart text-base" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="p-md flex flex-col flex-1 gap-xs">
+          <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Accessories</span>
+          <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface line-clamp-2">Organic Canvas Market Tote</h3>
+          <div class="flex items-center gap-xs">
+            <i class="ph-fill ph-star text-accent text-xs" aria-hidden="true"></i>
+            <span data-design-text-token="caption" class="text-caption text-on-surface tabular-nums">4.8</span>
+          </div>
+          <div class="flex items-baseline gap-xs mt-auto pt-xs">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">$48.00</span>
+            <span data-design-text-token="caption" class="text-caption text-on-surface-variant line-through tabular-nums">$60</span>
+          </div>
+        </div>
+        <footer class="px-md pb-md">
+          <button type="button" class="w-full h-10 rounded bg-primary text-on-primary text-label-md">Add to cart</button>
+        </footer>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+        <div class="relative aspect-square bg-surface-muted overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8WAtA-qp9BaON8zPh_vWo7nxY6gDMz2z9wOmJqnI1gex4p9iFaRW19pgUjPRwyrOLUbt3RnvyMZwWxPSv1RhpmRZlNiMzY1TH6KFK2hACC--IphDiH2dCALc63k3hJrLNha8AQ8naACsbruN1S-Kqt1KsPLhy8bqZTEUriTaM4XEZJ4uRDUTgTuZkUT8xnwj1XOqgcF7U6Zbocn8gTsbsTdBoFeR6DPHzKStlqwc-JWLrfXUVjt0gog" alt="Studio Wireless Headphones" class="w-full h-full object-cover">
+          <button type="button" aria-label="Saved to wishlist" aria-pressed="true" class="absolute top-sm right-sm w-8 h-8 rounded-full bg-primary-container border border-primary/30 flex items-center justify-center text-primary">
+            <i class="ph-fill ph-heart text-base" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="p-md flex flex-col flex-1 gap-xs">
+          <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Electronics</span>
+          <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface line-clamp-2">Studio Wireless Headphones</h3>
+          <div class="flex items-center gap-xs">
+            <i class="ph-fill ph-star text-accent text-xs" aria-hidden="true"></i>
+            <span data-design-text-token="caption" class="text-caption text-on-surface tabular-nums">4.9</span>
+          </div>
+          <div class="flex items-baseline gap-xs mt-auto pt-xs">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">$165.00</span>
+          </div>
+        </div>
+        <footer class="px-md pb-md">
+          <button type="button" class="w-full h-10 rounded bg-primary text-on-primary text-label-md">Add to cart</button>
+        </footer>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+        <div class="relative aspect-square bg-surface-muted overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDExlXdBYR1Rz-LtxV5Z1o1fY83zw9wKByQxTOxWc3Y97F8s0YRtraDBemRJsbhtRoKPX1ZuSmjv3WlAZyBLRdXPeoQ-C8joHwo3HPJf4AZfT4EjizUlh-kWG21ujbeSo2UCfOdqynHyvDQpppV_ss-IDowdVRooF9xP2hX9KLK9JTQAhOC81k5z6DBVXP54KoIFpK49Cf90aaA2l-o5pJqLK8O7nnhCQ3IcnJgwjKxo7ybD2NXNzPR6Eyj" alt="Organic Linen Overshirt" class="w-full h-full object-cover">
+          <button type="button" aria-label="Add to wishlist" class="absolute top-sm right-sm w-8 h-8 rounded-full bg-surface/95 border border-outline-variant flex items-center justify-center text-on-surface">
+            <i class="ph ph-heart text-base" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="p-md flex flex-col flex-1 gap-xs">
+          <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Fashion</span>
+          <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface line-clamp-2">Organic Linen Overshirt</h3>
+          <div class="flex items-center gap-xs">
+            <i class="ph-fill ph-star text-accent text-xs" aria-hidden="true"></i>
+            <span data-design-text-token="caption" class="text-caption text-on-surface tabular-nums">4.8</span>
+          </div>
+          <div class="flex items-baseline gap-xs mt-auto pt-xs">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">$68.00</span>
+          </div>
+        </div>
+        <footer class="px-md pb-md">
+          <button type="button" class="w-full h-10 rounded bg-primary text-on-primary text-label-md">Add to cart</button>
+        </footer>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="flex flex-col h-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+        <div class="relative aspect-square bg-surface-muted overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-wRfjzFjRdse270M3LLUTyGnxqyR5uqY8G1iibHRCmr8YNUe1a1rqdqZpiwc81AaaNQTZOA4J2dMOCdezsAMTGWci7mMSlPngYF6hHzBMZgaR1OWDcfeEw-OVjWfqHhJAAfJwHrIShr6CYsFJP_IRHV8_j1xZRI_DaRBN4m5pmjjarGkqsSwhMheFYnXCstbVicpdemLaPkfDoOpWgsKm5806IoNMRVYhg-9D5k2KsXrkIs1dVBsmP27S3EWiDkBt" alt="Matte Ceramic Kettle" class="w-full h-full object-cover">
+          <span data-design-text-token="label-sm" class="absolute top-sm left-sm px-xs py-0.5 rounded-xs bg-warning-container text-on-warning-container text-label-sm">Low stock</span>
+          <button type="button" aria-label="Add to wishlist" class="absolute top-sm right-sm w-8 h-8 rounded-full bg-surface/95 border border-outline-variant flex items-center justify-center text-on-surface">
+            <i class="ph ph-heart text-base" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="p-md flex flex-col flex-1 gap-xs">
+          <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Home</span>
+          <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface line-clamp-2">Matte Ceramic Kettle</h3>
+          <div class="flex items-center gap-xs">
+            <i class="ph-fill ph-star text-accent text-xs" aria-hidden="true"></i>
+            <span data-design-text-token="caption" class="text-caption text-on-surface tabular-nums">4.9</span>
+          </div>
+          <div class="flex items-baseline gap-xs mt-auto pt-xs">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">$84.00</span>
+          </div>
+        </div>
+        <footer class="px-md pb-md">
+          <button type="button" class="w-full h-10 rounded bg-primary text-on-primary text-label-md">Add to cart</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- 6. Responsive Pagination -->
+    <nav aria-label="Pagination" class="flex items-center justify-between gap-sm">
+      <button type="button" class="h-10 px-md rounded border border-outline-variant bg-surface text-on-surface text-label-md inline-flex items-center gap-xs">
+        <i class="ph ph-caret-left text-base" aria-hidden="true"></i>
+        <span>Prev</span>
+      </button>
+      <span data-design-text-token="label-md" class="text-label-md text-on-surface tabular-nums">Page 1 of 6</span>
+      <button type="button" class="h-10 px-md rounded border border-outline-variant bg-surface text-on-surface text-label-md inline-flex items-center gap-xs">
+        <span>Next</span>
+        <i class="ph ph-caret-right text-base" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+    <!-- 7. Mobile Filter Bottom Sheet Preview -->
+    <section id="mobile-filter-sheet" class="pt-md flex flex-col gap-sm">
+      <span data-design-text-token="caption" class="text-caption text-on-surface-variant">Filter Drawer / Bottom Sheet Pattern</span>
+      <div class="bg-surface rounded-t-2xl rounded-b-lg border border-outline-variant p-lg shadow-md flex flex-col gap-lg">
+        <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+        <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Filter Products</h2>
+          <button type="button" class="text-label-md text-primary">Clear All</button>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-on-surface">Categories</span>
+          <div class="flex flex-wrap gap-xs">
+            <button type="button" class="h-9 px-md rounded-full bg-primary text-on-primary text-label-sm">Fashion</button>
+            <button type="button" class="h-9 px-md rounded-full bg-primary text-on-primary text-label-sm">Accessories</button>
+            <button type="button" class="h-9 px-md rounded-full border border-outline-variant bg-surface text-on-surface text-label-sm">Electronics</button>
+            <button type="button" class="h-9 px-md rounded-full border border-outline-variant bg-surface text-on-surface text-label-sm">Beauty</button>
+            <button type="button" class="h-9 px-md rounded-full border border-outline-variant bg-surface text-on-surface text-label-sm">Home</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="text-label-md text-on-surface">In Stock Only</span>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" checked class="sr-only peer" aria-label="In stock only">
+            <div class="relative w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary transition-colors after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <button type="button" class="w-full h-11 rounded bg-primary text-on-primary text-label-lg">Apply Filters (18)</button>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>
