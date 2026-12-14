@@ -18,11 +18,32 @@ interface HttpError extends Error {
   type?: string;
 }
 
+const PRODUCTION_FRONTEND_ORIGIN =
+  "https://naqla-ecommerce-34au5elyo-hosso1.vercel.app";
+
+const allowedOrigins = new Set<string>(
+  env.FRONTEND_URL.split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+);
+
+allowedOrigins.add(PRODUCTION_FRONTEND_ORIGIN);
+
+if (env.NODE_ENV !== "production") {
+  allowedOrigins.add("http://localhost:5173");
+}
+
 export const app = express();
 
 app.use(
   cors({
-    origin: env.FRONTEND_URL,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error("Origin not allowed by CORS"));
+    },
     credentials: true,
   })
 );

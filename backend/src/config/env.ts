@@ -12,7 +12,32 @@ const envSchema = z
     NODE_ENV: z
       .enum(["development", "production", "test"])
       .default("development"),
-    FRONTEND_URL: z.string().url().default("http://localhost:5173"),
+    FRONTEND_URL: z
+      .string()
+      .default("http://localhost:5173")
+      .transform((val) =>
+        val
+          .split(",")
+          .map((item) => item.trim().replace(/\/+$/, ""))
+          .filter(Boolean)
+          .join(",")
+      )
+      .refine(
+        (val) =>
+          val.length > 0 &&
+          val.split(",").every((origin) => {
+            try {
+              const parsedUrl = new URL(origin);
+              return (
+                parsedUrl.protocol === "http:" ||
+                parsedUrl.protocol === "https:"
+              );
+            } catch {
+              return false;
+            }
+          }),
+        { message: "FRONTEND_URL must contain valid http(s) origin URL(s)" }
+      ),
     MONGODB_URI: z.string().optional(),
     JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
     FREEBASE_ENABLED: booleanFlagSchema,
