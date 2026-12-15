@@ -13,7 +13,7 @@ import { BackendApiError } from "../../../lib/api/backendClient";
 import { useAuthStore } from "../../auth/store/useAuthStore";
 import { useCartStore } from "../../cart/store/useCartStore";
 import { calculateCartTotals } from "../../cart/utils/cartCalculations";
-import { orderService } from "../../orders/services/orderService";
+import { useCreateOrder } from "../../orders/hooks/useOrder";
 import { CheckoutFormSections } from "../components/CheckoutFormSections";
 import { CheckoutSummarySidebar } from "../components/CheckoutSummarySidebar";
 import {
@@ -24,7 +24,8 @@ import {
 export const CheckoutPage = () => {
   const navigate = useNavigate();
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const createOrderMutation = useCreateOrder();
+  const isSubmitting = createOrderMutation.isPending;
 
   const items = useCartStore((state) => state.items);
   const itemCount = useCartStore((state) => state.itemCount);
@@ -77,10 +78,9 @@ export const CheckoutPage = () => {
     if (isSubmitting || items.length === 0) return;
 
     setSubmitError(null);
-    setIsSubmitting(true);
 
     try {
-      const order = await orderService.createOrder({
+      const order = await createOrderMutation.mutateAsync({
         formValues,
         items,
       });
@@ -104,8 +104,6 @@ export const CheckoutPage = () => {
             : "Unable to place your order right now. Please try again."
         );
       }
-    } finally {
-      setIsSubmitting(false);
     }
   };
 

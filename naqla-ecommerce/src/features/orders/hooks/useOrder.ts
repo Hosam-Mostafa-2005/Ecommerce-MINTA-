@@ -1,6 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BackendApiError } from "../../../lib/api/backendClient";
 import { useAuthStore } from "../../auth/store/useAuthStore";
+import type { CartItem } from "../../cart/store/useCartStore";
+import type { CheckoutFormValues } from "../../checkout/schemas/checkoutSchema";
 import { orderService } from "../services/orderService";
 
 export const orderKeys = {
@@ -41,5 +43,23 @@ export function useOrder(orderId: string | undefined) {
     queryFn: ({ signal }) => orderService.getOrderById(orderId!, signal),
     enabled: Boolean(orderId) && isAuthenticated,
     retry: shouldRetryOrderQuery,
+  });
+}
+
+export function useCreateOrder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (params: {
+      formValues: CheckoutFormValues;
+      items: CartItem[];
+    }) => orderService.createOrder(params),
+    onSuccess: (createdOrder) => {
+      void queryClient.invalidateQueries({ queryKey: orderKeys.lists() });
+      queryClient.setQueryData(
+        orderKeys.detail(createdOrder.orderId),
+        createdOrder
+      );
+    },
   });
 }
