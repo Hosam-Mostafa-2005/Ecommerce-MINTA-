@@ -8,12 +8,19 @@ export const PromotionalBanner = () => {
         <picture className="block w-full">
           <source
             media="(max-width: 767px)"
+            type="image/webp"
+            srcSet="/images/Promotional%20phone.webp"
+          />
+          <source
+            media="(max-width: 767px)"
             srcSet="/images/Promotional%20phone.png"
           />
+          <source type="image/webp" srcSet="/images/Promotional.webp" />
           <img
             src="/images/Promotional.png"
             alt="MINTA seasonal offers and curated multi-category deals"
             loading="lazy"
+            decoding="async"
             className="block w-full h-auto"
           />
         </picture>

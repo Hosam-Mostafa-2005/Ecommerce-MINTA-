@@ -15,6 +15,7 @@ export const CustomerReviewsSection = () => {
               className="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-md"
             >
               <div
+                role="img"
                 className="flex items-center gap-xs text-accent"
                 aria-label={`${review.rating} out of 5 stars`}
               >

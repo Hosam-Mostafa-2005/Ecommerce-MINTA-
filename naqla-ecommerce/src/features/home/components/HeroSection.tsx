@@ -6,10 +6,18 @@ export const HeroSection = () => {
     <section className="relative w-full h-[520px] sm:h-[560px] lg:h-[600px] overflow-hidden">
       {/* Responsive Background Images */}
       <picture className="absolute inset-0 block w-full h-full">
+        <source
+          media="(max-width: 767px)"
+          type="image/webp"
+          srcSet="/images/hero-mobile.webp"
+        />
         <source media="(max-width: 767px)" srcSet="/images/hero-mobile.png" />
+        <source type="image/webp" srcSet="/images/hero-desktop.webp" />
         <img
           src="/images/hero-desktop.png"
           alt="MINTA curated lifestyle collection"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-center"
         />
       </picture>
